@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { business } from "@/lib/business";
 import { checkRateLimit, clientIpFrom } from "@/lib/rateLimit";
+import { insertClickEvent } from "@/lib/supabaseVisits";
 
 // Aviso inmediato cada vez que alguien pulsa "Llamar" o "WhatsApp" en la web.
 //
@@ -8,9 +9,12 @@ import { checkRateLimit, clientIpFrom } from "@/lib/rateLimit";
 // llamada llegó a hacerse. Esto notifica el *clic* (intención de contactar),
 // que sirve para contrastar con las llamadas que se reportan.
 //
-// Destinos (ambos opcionales e independientes):
+// Destinos (todos opcionales e independientes):
 // - Email vía Resend a CONTACT_CLICK_EMAIL (o, si no existe, a LEAD_CC_EMAIL).
 // - Telegram si TELEGRAM_BOT_TOKEN y TELEGRAM_CHAT_ID están configurados.
+// - Tabla `visits` del panel centralizado de LocalIA (si SUPABASE_URL,
+//   SUPABASE_SERVICE_ROLE_KEY y LEADS_CLIENTE_ID están configurados), para
+//   poder contar los clics acumulados en vez de depender solo de los avisos.
 //
 // No usa cookies ni guarda la IP: solo el tipo de botón, la página y el tipo
 // de dispositivo, así que no depende del consentimiento de cookies.
@@ -20,14 +24,22 @@ export const runtime = "nodejs";
 const KINDS = { call: "📞 Llamada", whatsapp: "💬 WhatsApp" } as const;
 type Kind = keyof typeof KINDS;
 
+const CLICK_EVENT_TYPE = { call: "tel_click", whatsapp: "whatsapp_click" } as const;
+
+const DEVICE_LABEL = {
+  mobile: "móvil",
+  tablet: "tablet",
+  desktop: "ordenador (no puede llamar directamente)",
+} as const;
+
 function clean(value: unknown, max: number): string {
   return typeof value === "string" ? value.replace(/[\u0000-\u001f<>]/g, " ").trim().slice(0, max) : "";
 }
 
-function deviceFrom(ua: string): string {
-  if (/iPhone|Android.+Mobile|Mobile Safari/i.test(ua)) return "móvil";
+function deviceTypeFrom(ua: string): keyof typeof DEVICE_LABEL {
+  if (/iPhone|Android.+Mobile|Mobile Safari/i.test(ua)) return "mobile";
   if (/iPad|Tablet|Android/i.test(ua)) return "tablet";
-  return "ordenador (no puede llamar directamente)";
+  return "desktop";
 }
 
 async function sendEmail(subject: string, text: string) {
@@ -91,7 +103,7 @@ export async function POST(req: Request) {
 
   const page = clean(body.page, 200) || "/";
   const label = clean(body.label, 80);
-  const device = deviceFrom(req.headers.get("user-agent") || "");
+  const deviceType = deviceTypeFrom(req.headers.get("user-agent") || "");
   const when = new Date().toLocaleString("es-ES", { timeZone: "Europe/Madrid" });
 
   const subject = `${KINDS[kind]} pulsado en la web (${when})`;
@@ -100,11 +112,15 @@ export async function POST(req: Request) {
     `Hora (España): ${when}`,
     `Página: ${page}`,
     label ? `Botón: ${label}` : "",
-    `Dispositivo: ${device}`,
+    `Dispositivo: ${DEVICE_LABEL[deviceType]}`,
   ]
     .filter(Boolean)
     .join("\n");
 
-  await Promise.allSettled([sendEmail(subject, text), sendTelegram(text)]);
+  await Promise.allSettled([
+    sendEmail(subject, text),
+    sendTelegram(text),
+    insertClickEvent({ eventType: CLICK_EVENT_TYPE[kind], path: page, label, deviceType }),
+  ]);
   return new NextResponse(null, { status: 204 });
 }
