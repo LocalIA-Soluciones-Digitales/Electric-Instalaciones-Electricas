@@ -22,13 +22,18 @@ import { zonePages } from "./src/lib/zonePages";
 // eval(), así que esto se limita a desarrollo y no afecta a producción.
 const scriptSrcDev = process.env.NODE_ENV === "production" ? "" : " 'unsafe-eval'";
 
+// @vercel/analytics solo carga este script externo (y le manda sus eventos)
+// en `next dev`; en producción usa una ruta del mismo origen (/_vercel/insights/*)
+// ya cubierta por 'self', así que esto no hace falta y no se añade ahí.
+const analyticsDevSrc = process.env.NODE_ENV === "production" ? "" : " https://va.vercel-scripts.com";
+
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${scriptSrcDev} https://www.googletagmanager.com https://connect.facebook.net https://challenges.cloudflare.com`,
+  `script-src 'self' 'unsafe-inline'${scriptSrcDev} https://www.googletagmanager.com https://connect.facebook.net https://challenges.cloudflare.com${analyticsDevSrc}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: https:",
   "font-src 'self'",
-  "connect-src 'self' https://www.google-analytics.com https://www.googletagmanager.com",
+  `connect-src 'self' https://www.google-analytics.com https://www.googletagmanager.com${analyticsDevSrc}`,
   "frame-src https://challenges.cloudflare.com",
   "frame-ancestors 'none'",
   "base-uri 'self'",
