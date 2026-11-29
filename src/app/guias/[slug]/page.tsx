@@ -22,7 +22,9 @@ export async function generateMetadata({
   const guide = getGuide(slug);
   if (!guide) return {};
   return {
-    title: guide.metaTitle,
+    // absolute: ignora el title.template del layout raíz, que si no empujaría
+    // estos titles (ya ajustados a <=60) por encima del límite de corte de Google.
+    title: { absolute: guide.metaTitle },
     description: guide.metaDescription,
     alternates: { canonical: `/guias/${guide.slug}` },
     openGraph: { title: guide.metaTitle, description: guide.metaDescription },

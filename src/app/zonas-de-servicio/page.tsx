@@ -10,7 +10,9 @@ import Reveal from "@/components/Reveal";
 import EuskadiCoverageMap from "@/components/coverage/EuskadiCoverageMap";
 
 export const metadata: Metadata = {
-  title: "Zonas de Servicio | Electricista 24h en Euskadi",
+  // absolute: ignora el title.template del layout raíz, que si no empujaría
+  // este title por encima del límite de corte de Google en el buscador.
+  title: { absolute: "Zonas de Servicio | Electricista 24h en Euskadi" },
   description:
     "Electricista urgente 24 horas en toda Euskadi: Bizkaia, Gipuzkoa y Álava. Consulta el mapa de cobertura desde nuestra base en Barakaldo y llama al 624 64 51 09.",
   alternates: { canonical: "/zonas-de-servicio" },

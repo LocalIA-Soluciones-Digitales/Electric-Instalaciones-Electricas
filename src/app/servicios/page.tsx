@@ -8,7 +8,9 @@ import PageHero from "@/components/PageHero";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 
 export const metadata: Metadata = {
-  title: "Servicios de Electricista en Euskadi",
+  // absolute: ignora el title.template del layout raíz, que si no empujaría
+  // este title por encima del límite de corte de Google en el buscador.
+  title: { absolute: "Servicios de Electricista en Euskadi" },
   description:
     "Averías eléctricas, cuadros eléctricos, cortocircuitos, iluminación LED, instalaciones y reparaciones. Electricista en Barakaldo, Bilbao y toda Euskadi.",
   alternates: { canonical: "/servicios" },

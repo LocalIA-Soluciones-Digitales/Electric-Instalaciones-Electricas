@@ -26,7 +26,9 @@ export async function generateMetadata({
   const zone = getZonePage(slug);
   if (!zone) return {};
   return {
-    title: zone.metaTitle,
+    // absolute: ignora el title.template del layout raíz, que si no empujaría
+    // estos titles (ya ajustados a <=60) por encima del límite de corte de Google.
+    title: { absolute: zone.metaTitle },
     description: zone.metaDescription,
     alternates: { canonical: `/zonas-de-servicio/${zone.slug}` },
     openGraph: { title: zone.metaTitle, description: zone.metaDescription },

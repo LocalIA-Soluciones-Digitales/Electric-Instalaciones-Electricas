@@ -23,7 +23,10 @@ export async function generateMetadata({
   const service = getService(slug);
   if (!service) return {};
   return {
-    title: service.metaTitle,
+    // absolute: ignora el title.template del layout raíz ("%s | {business.name}"),
+    // que si no empujaría estos titles (ya ajustados a <=60) por encima del
+    // límite donde Google los corta en el buscador.
+    title: { absolute: service.metaTitle },
     description: service.metaDescription,
     alternates: { canonical: `/servicios/${service.slug}` },
     openGraph: { title: service.metaTitle, description: service.metaDescription },

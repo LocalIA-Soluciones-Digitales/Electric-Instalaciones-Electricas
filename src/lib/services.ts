@@ -180,7 +180,7 @@ export const services: Service[] = [
     // Enfocada en trabajos pequeños y planificados (no urgencias) para que no
     // compita con /servicios/averias-electricas: Google la rastreó y no la
     // indexó por parecerse demasiado a esa.
-    metaTitle: "Pequeñas Reparaciones Eléctricas en Casa | Barakaldo y Bizkaia",
+    metaTitle: "Pequeñas Reparaciones Eléctricas en Barakaldo y Bizkaia",
     metaDescription:
       "Enchufes que no funcionan, interruptores rotos, lámparas por colgar o un punto de luz nuevo: hacemos esas pequeñas reparaciones eléctricas en Barakaldo, Bilbao y Bizkaia. Precio antes de ir.",
     h1: "Pequeñas Reparaciones Eléctricas en Casa",
@@ -259,7 +259,7 @@ export const services: Service[] = [
     icon: "ri-24-hours-line",
     // "electricista urgente" es la consulta con más impresiones en móvil
     // (pos ~18) y esta página estaba en ~33 con muy poco contenido propio.
-    metaTitle: "Electricista Urgente 24h en Bizkaia: Barakaldo, Bilbao y alrededores",
+    metaTitle: "Electricista Urgente 24h en Bizkaia: Barakaldo y Bilbao",
     metaDescription:
       "¿Sin luz, olor a quemado o salta el diferencial? Electricista urgente 24 h, también de noche y en festivos. A Barakaldo llegamos en menos de 30 min. Precio antes de ir. Llama al 624 64 51 09.",
     h1: "Electricista Urgente 24 Horas en Bizkaia",

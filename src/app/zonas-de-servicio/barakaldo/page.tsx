@@ -12,7 +12,9 @@ import Faq, { FaqJsonLd } from "@/components/Faq";
 // centra en los barrios y en el local de Cruces para que Google no tenga dos
 // URLs compitiendo por la misma búsqueda (en Search Console rotaba entre 6).
 export const metadata: Metadata = {
-  title: "Electricista en Cruces, Retuerto y San Vicente (Barakaldo)",
+  // absolute: ignora el title.template del layout raíz, que si no empujaría
+  // este title por encima del límite de corte de Google en el buscador.
+  title: { absolute: "Electricista en Cruces, Retuerto y San Vicente (Barakaldo)" },
   description:
     "Electricista con local en Calle Cruces 18. Llegamos en minutos a Cruces, Retuerto, San Vicente, Rontegi, Lutxana, Beurko y el centro de Barakaldo. Urgencias 24 h. Llama al 624 64 51 09.",
   alternates: { canonical: "/zonas-de-servicio/barakaldo" },
