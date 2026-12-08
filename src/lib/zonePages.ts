@@ -44,8 +44,8 @@ export const zonePages: ZonePage[] = [
         a: "Desde nuestra base en Barakaldo solemos llegar a Bilbao en unos 15-30 minutos, según el distrito y el tráfico. A Zorrotza, Basurto y Rekalde es a donde antes llegamos.",
       },
       {
-        q: "Hay un corte de luz en Bilbao, ¿qué hago?",
-        a: "Comprueba primero si tus vecinos y la calle tienen luz. Si el corte es general, es una incidencia de la red y hay que avisar a la distribuidora (en Bilbao es i-DE, de Iberdrola) en el teléfono de averías de tu factura. Si solo te falta la luz a ti, revisa el cuadro eléctrico, y si no se soluciona, llámanos y vamos de urgencia.",
+        q: "Se ha ido la luz en mi casa en Bilbao, ¿a quién llamo?",
+        a: "Comprueba primero si tus vecinos y la calle tienen luz. Si el corte es general, es una incidencia de la red y hay que avisar a la distribuidora, que en Bilbao es i-DE (Iberdrola): teléfono de averías 900 171 171, gratuito y 24 horas. Si solo te falta la luz a ti, revisa el cuadro eléctrico, y si no se soluciona, llámanos al 624 64 51 09 y vamos de urgencia.",
       },
       {
         q: "Vivo en un edificio antiguo de Bilbao, ¿necesito renovar la instalación?",
@@ -98,7 +98,7 @@ export const zonePages: ZonePage[] = [
   {
     slug: "portugalete",
     name: "Portugalete",
-    metaTitle: "Electricista en Portugalete 24 Horas | Urgencias",
+    metaTitle: "Electricista Portugalete 24h: Urgencias y Boletín Eléctrico",
     metaDescription:
       "Electricista urgente en Portugalete 24 horas, a unos 8 minutos de Barakaldo. Averías, cortes de luz y boletín eléctrico en el Casco Histórico, Repélega, Buenavista y Abatxolo. Llama al 624 64 51 09.",
     title: "Electricista en Portugalete 24 Horas",

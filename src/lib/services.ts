@@ -50,6 +50,11 @@ export const services: Service[] = [
         q: "¿Qué hago si hay un apagón en mi vivienda?",
         a: "Si el apagón afecta solo a tu vivienda o local (no a todo el edificio o la calle), suele ser una avería en tu instalación: revisa primero el cuadro eléctrico por si ha saltado el interruptor general o el diferencial. Si no consigues restablecer la luz o el apagón se repite, llámanos y acudimos de urgencia a Barakaldo, Bilbao y toda Euskadi.",
       },
+      {
+        // "teléfono averías luz bilbao" aparece en Search Console (dic. 2026).
+        q: "¿Cuál es el teléfono de averías de la luz en Bilbao y Bizkaia?",
+        a: "Depende de dónde esté el fallo. Si se ha ido la luz en toda la calle o en todo el edificio, es una avería de la red: llama a i-DE (Iberdrola Distribución), la distribuidora de Bilbao y casi toda Bizkaia, al 900 171 171, gratuito y 24 horas. Si solo te has quedado sin luz tú, la avería está en tu instalación y la distribuidora no la arregla: llámanos al 624 64 51 09 y vamos de urgencia.",
+      },
     ],
   },
   {

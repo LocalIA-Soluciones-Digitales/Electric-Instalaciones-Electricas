@@ -21,13 +21,15 @@ export const guides: Guide[] = [
   {
     slug: "corte-de-luz-en-casa-que-hacer",
     publishedAt: "2026-09-24",
-    updatedAt: "2026-09-24",
-    title: "Corte de luz en casa: ¿avería tuya o de la distribuidora?",
-    metaTitle: "Corte de Luz o Apagón en Casa: Qué Hacer",
+    updatedAt: "2026-12-08",
+    title: "Se ha ido la luz en casa: a quién llamar en Bilbao y Bizkaia",
+    // Búsquedas reales en Search Console (dic. 2026): "se ha ido la luz en mi
+    // casa en bilbao a quién llamar", "teléfono averías luz bilbao".
+    metaTitle: "Se Ha Ido la Luz en Casa: A Quién Llamar (Bilbao y Bizkaia)",
     metaDescription:
-      "¿Te has quedado sin luz? Cómo saber si el apagón es de tu instalación o de la red, a quién avisar en cada caso y cuándo llamar a un electricista en Barakaldo, Bilbao y toda Euskadi.",
+      "¿Sin luz en casa? Si es la calle, llama a i-DE (900 171 171, gratis 24 h). Si es solo tu casa, revisa el cuadro o llama a un electricista de urgencia en Bilbao, Barakaldo y Bizkaia.",
     excerpt:
-      "Ante un apagón, lo primero es saber si el problema está en tu casa o en la calle. De eso depende a quién tienes que llamar: a la distribuidora o a un electricista.",
+      "Respuesta corta: si se ha ido la luz en toda la calle o el edificio, llama a la distribuidora i-DE al 900 171 171 (gratis, 24 horas). Si solo te has quedado sin luz tú, revisa el cuadro eléctrico y, si no vuelve, llama a un electricista.",
     relatedServiceSlug: "averias-electricas",
     sections: [
       {
@@ -41,7 +43,7 @@ export const guides: Guide[] = [
         heading: "Si el corte es general: avisa a la distribuidora",
         paragraphs: [
           "Los cortes de luz en la calle o en el barrio los resuelve la empresa distribuidora, que es la dueña de la red y no la compañía con la que tienes contratada la luz. En Barakaldo, Bilbao y la mayor parte de Bizkaia la distribuidora es i-DE, del grupo Iberdrola, aunque tengas la factura con otra comercializadora.",
-          "El teléfono de averías de la distribuidora aparece en tu factura de la luz. Llamar ahí es gratuito y sirve para avisar del corte o para confirmar si se trata de un corte programado por obras en la red. En estos casos un electricista no puede hacer nada, porque la avería está fuera de tu instalación.",
+          "El teléfono de averías de i-DE es el 900 171 171, y también aparece en tu factura de la luz. Llamar ahí es gratuito, atienden las 24 horas y sirve para avisar del corte o para confirmar si se trata de un corte programado por obras en la red. En estos casos un electricista no puede hacer nada, porque la avería está fuera de tu instalación.",
         ],
       },
       {
@@ -62,8 +64,12 @@ export const guides: Guide[] = [
     ],
     faqs: [
       {
+        q: "¿Cuál es el teléfono de averías de la luz en Bilbao?",
+        a: "Para cortes en la calle o en todo el edificio, el de la distribuidora i-DE (Iberdrola): 900 171 171, gratuito y 24 horas, sirve para Bilbao, Barakaldo y casi toda Bizkaia. Para averías dentro de tu casa (salta el diferencial, falta luz en una parte de la vivienda, olor a quemado) tienes que llamar a un electricista: nosotros atendemos urgencias 24 horas en el 624 64 51 09.",
+      },
+      {
         q: "¿Cómo sé si hay un corte de luz programado en mi calle?",
-        a: "Llama al teléfono de averías de la distribuidora que aparece en tu factura. En Bizkaia suele ser i-DE (Iberdrola). Te dirán si hay un corte programado o una incidencia en la red de tu zona.",
+        a: "Llama al teléfono de averías de la distribuidora, el 900 171 171 de i-DE (Iberdrola) en Bizkaia. Te dirán si hay un corte programado o una incidencia en la red de tu zona.",
       },
       {
         q: "¿A quién llamo si se va la luz en todo el edificio?",
